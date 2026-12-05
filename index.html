@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cricket Telegram Channel</title>
+<title>Cricket Official Channel</title>
 
 <style>
 * {
@@ -15,86 +15,118 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #071b16;
+    background: #06150f;
     color: white;
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    padding: 20px 12px;
+    padding: 18px 12px;
 }
 
 .container {
     width: 100%;
     max-width: 390px;
-    background: linear-gradient(160deg,#123b2b,#071a16);
-    border: 1px solid #276b4c;
-    border-radius: 22px;
-    padding: 28px 20px;
+    background: linear-gradient(160deg,#174b31,#071b13);
+    border: 1px solid #3a8053;
+    border-radius: 24px;
+    padding: 25px 18px;
     text-align: center;
     box-shadow: 0 10px 35px #0008;
 }
+
+/* TOP LABEL */
 
 .tag {
     display: inline-block;
     background: #d9ff3f;
     color: #10271b;
-    padding: 7px 16px;
+    padding: 8px 17px;
     border-radius: 30px;
     font-size: 12px;
     font-weight: bold;
 }
 
+/* HEADING */
+
 h1 {
-    font-size: 29px;
-    margin: 20px 0 8px;
-    color: #ffffff;
+    font-size: 30px;
+    margin: 19px 0 8px;
+    color: white;
+    letter-spacing: 1px;
 }
 
 .subtitle {
-    color: #b7d6c4;
-    font-size: 14px;
-    line-height: 1.6;
+    color: #b8d9c3;
+    font-size: 13px;
+    line-height: 1.7;
 }
 
+/* CIRCLE IMAGE */
+
 .profile {
-    width: 145px;
-    height: 145px;
+    width: 155px;
+    height: 155px;
     border-radius: 50%;
     border: 5px solid #d9ff3f;
-    margin: 22px auto;
+    margin: 22px auto 14px;
     overflow: hidden;
-    background: #254c3b;
+    background: #244b34;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 0 22px #d9ff3f55;
 }
 
 .profile img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: none;
 }
 
 .profile span {
-    font-size: 48px;
+    font-size: 55px;
 }
 
+/* UPLOAD BUTTON */
+
+.upload-btn {
+    display: inline-block;
+    background: #d9ff3f;
+    color: #10271b;
+    padding: 11px 19px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 24px;
+}
+
+#imageUpload {
+    display: none;
+}
+
+/* CONTENT */
+
 h2 {
-    font-size: 22px;
-    margin-bottom: 10px;
     color: #d9ff3f;
+    font-size: 23px;
+    margin-bottom: 12px;
 }
 
 .description {
     font-size: 14px;
-    line-height: 1.7;
-    color: #d1e4d8;
-    margin-bottom: 20px;
+    line-height: 1.8;
+    color: #d2e7d9;
+    margin-bottom: 21px;
 }
+
+/* FEATURES */
 
 .features {
     background: #ffffff0d;
-    border-radius: 14px;
+    border: 1px solid #ffffff1a;
+    border-radius: 15px;
     padding: 16px;
     text-align: left;
     margin-bottom: 22px;
@@ -102,9 +134,11 @@ h2 {
 
 .features p {
     font-size: 14px;
-    margin: 11px 0;
-    color: #e4f4e9;
+    color: #e7f4eb;
+    margin: 13px 0;
 }
+
+/* JOIN BUTTON */
 
 .join-btn {
     display: block;
@@ -112,22 +146,40 @@ h2 {
     background: #229ed9;
     color: white;
     text-decoration: none;
-    padding: 16px;
-    border-radius: 12px;
-    font-size: 17px;
+    padding: 16px 10px;
+    border-radius: 13px;
+    font-size: 16px;
     font-weight: bold;
-    margin-bottom: 13px;
+    transition: 0.3s;
 }
 
 .join-btn:hover {
-    background: #1688bd;
+    background: #147fb4;
+    transform: translateY(-2px);
 }
 
-.note {
+/* FOOTER */
+
+.footer {
+    color: #a8c5b2;
     font-size: 11px;
-    color: #a6c3b2;
-    margin-top: 20px;
+    margin-top: 22px;
+    line-height: 1.8;
 }
+
+/* MOBILE */
+
+@media(max-width:360px) {
+    h1 {
+        font-size: 26px;
+    }
+
+    .profile {
+        width: 135px;
+        height: 135px;
+    }
+}
+
 </style>
 </head>
 
@@ -135,47 +187,141 @@ h2 {
 
 <div class="container">
 
-    <span class="tag">🏏 CRICKET COMMUNITY</span>
+    <!-- TOP BADGE -->
+
+    <span class="tag">
+        🏏 OFFICIAL CRICKET COMMUNITY
+    </span>
+
+    <!-- CHANNEL NAME -->
 
     <h1>CRICKET ZONE</h1>
 
     <p class="subtitle">
-        Welcome To Our Official Cricket Telegram Channel
+        Welcome To Our Cricket Telegram Channel
     </p>
 
-    <!-- गोल फोटो लगाने का ऑप्शन -->
+    <!-- CIRCLE IMAGE -->
+
     <div class="profile">
-        <img ck.jpeg" alt="Cricket Profile">
+
+        <span id="defaultIcon">🏏</span>
+
+        <img id="previewImage" alt="Cricket Image">
+
     </div>
+
+    <!-- IMAGE UPLOAD -->
+
+    <label for="imageUpload" class="upload-btn">
+        📷 UPLOAD YOUR IMAGE
+    </label>
+
+    <input
+        type="file"
+        id="imageUpload"
+        accept="image/*"
+    >
+
+    <p id="imageStatus"
+       style="font-size:11px;color:#c4dfca;margin-bottom:20px;">
+       Add your cricket profile image
+    </p>
+
+    <!-- MAIN TITLE -->
 
     <h2>CRICKET UPDATES</h2>
 
     <p class="description">
         Cricket News, Match Updates, Team Information
         aur Cricket Discussion ke liye hamare Telegram
-        channel se judein.
+        Channel se judein.
     </p>
 
+    <!-- FEATURES -->
+
     <div class="features">
-        <p>🏏 Cricket Match Updates</p>
+
+        <p>🏏 Latest Cricket News</p>
+
         <p>📊 Match Analysis</p>
-        <p>📰 Latest Cricket News</p>
+
+        <p>📅 Cricket Match Schedule</p>
+
+        <p>📰 Important Updates</p>
+
         <p>👥 Cricket Community</p>
-        <p>📢 Important Notifications</p>
+
     </div>
 
-    <!-- Telegram Join Link -->
-    <a class="join-btn"
-       href="https://t.me/YOUR_CHANNEL"
-       target="_blank">
-       ✈ JOIN TELEGRAM CHANNEL
+    <!-- TELEGRAM JOIN BUTTON -->
+
+    <a
+        class="join-btn"
+        href="https://t.me/YOUR_CHANNEL"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        ✈ JOIN TELEGRAM CHANNEL
+
     </a>
 
-    <p class="note">
+    <!-- FOOTER -->
+
+    <p class="footer">
         Stay Updated • Stay Connected
+        <br>
+        © 2026 Cricket Zone
     </p>
 
 </div>
+
+<!-- IMAGE PREVIEW SCRIPT -->
+
+<script>
+
+const imageUpload =
+document.getElementById("imageUpload");
+
+const previewImage =
+document.getElementById("previewImage");
+
+const defaultIcon =
+document.getElementById("defaultIcon");
+
+const imageStatus =
+document.getElementById("imageStatus");
+
+imageUpload.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image!");
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert("Image must be less than 5 MB!");
+        return;
+    }
+
+    const imageURL = URL.createObjectURL(file);
+
+    previewImage.src = ck.jpeg;
+
+    previewImage.style.display = "block";
+
+    defaultIcon.style.display = "none";
+
+    imageStatus.innerText =
+    "✓ Image successfully uploaded";
+
+});
+
+</script>
 
 </body>
 </html>
